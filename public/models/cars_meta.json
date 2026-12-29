@@ -1,0 +1,96 @@
+{
+  "ferrari": {
+    "name": "Ferrari 458 Italia",
+    "url": "/models/ferrari.glb",
+    "paint": [
+      "body"
+    ]
+  },
+  "porsche-911-c4s": {
+    "name": "Porsche 911 C4S",
+    "url": "/models/porsche-911-c4s.glb",
+    "paint": []
+  },
+  "chevrolet-camaro": {
+    "name": "Chevrolet Camaro",
+    "url": "/models/chevrolet-camaro.glb",
+    "paint": {
+      "materials": [
+        "Meshpart1Mtl"
+      ],
+      "textured": true,
+      "confidence": "média"
+    }
+  },
+  "bmw-i8": {
+    "name": "BMW i8",
+    "url": "/models/bmw-i8.glb",
+    "paint": {
+      "materials": [
+        "bBMW_i8Elite_2017Coloured_Material1"
+      ],
+      "textured": true,
+      "confidence": "alta"
+    }
+  },
+  "mercedes-benz-190": {
+    "name": "Mercedes-Benz 190",
+    "url": "/models/mercedes-benz-190.glb",
+    "paint": []
+  },
+  "nissan-skyline-gt500": {
+    "name": "Nissan Skyline GT500",
+    "url": "/models/nissan-skyline-gt500.glb",
+    "paint": {
+      "materials": [
+        "body"
+      ],
+      "textured": false,
+      "confidence": "média"
+    }
+  },
+  "audi-q3": {
+    "name": "Audi Q3",
+    "url": "/models/audi-q3.glb",
+    "paint": {
+      "materials": [
+        "Carpaint_Pearl_Orange"
+      ],
+      "textured": false,
+      "confidence": "alta"
+    }
+  },
+  "honda-civic": {
+    "name": "Honda Civic",
+    "url": "/models/honda-civic.glb",
+    "paint": {
+      "materials": [
+        "Car_Paint"
+      ],
+      "textured": false,
+      "confidence": "alta"
+    }
+  },
+  "chevrolet-onix": {
+    "name": "Chevrolet Onix",
+    "url": "/models/chevrolet-onix.glb",
+    "paint": {
+      "materials": [
+        "primary"
+      ],
+      "textured": false,
+      "confidence": "alta"
+    }
+  },
+  "honda-city": {
+    "name": "Honda City",
+    "url": "/models/honda-city.glb",
+    "paint": {
+      "materials": [
+        "Body"
+      ],
+      "textured": false,
+      "confidence": "alta"
+    }
+  }
+}

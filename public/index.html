@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Apex Horizon - Open World</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div id="lobby">
+    <div class="lobby-card">
+      <h1>APEX HORIZON</h1>
+      <p>Multi-Brand Cars • Stunt Jumps • Traffic & People</p>
+      <div class="mode-tabs">
+        <button class="m-tab active" data-mode="public">🌍 Online</button>
+        <button class="m-tab" data-mode="friends">👥 Friends</button>
+        <button class="m-tab" data-mode="solo">🆓 Solo</button>
+      </div>
+      <div id="friends-box" style="display:none; background:rgba(0,0,0,0.3); padding:10px; border-radius:10px; margin-bottom:10px;">
+        <label style="font-size:11px; color:#facc15; font-weight:700;">PRIVATE ROOM CODE</label>
+        <div style="display:flex; gap:6px; margin-top:4px;">
+          <input id="inp-room" type="text" placeholder="e.g. 4829" maxlength="6" style="flex:1; padding:8px; border-radius:8px; border:1px solid #475569; background:#0f172a; color:white; text-transform:uppercase;" />
+          <button id="btn-gen-room" type="button" style="padding:8px 10px; border-radius:8px; border:none; background:#38bdf8; color:#0f172a; font-weight:700; font-size:12px;">Create</button>
+        </div>
+      </div>
+      <div class="field"><label>DRIVER NAME</label><input id="inp-name" type="text" value="Aryan" maxlength="14" /></div>
+      <div class="field"><label>SELECT YOUR CAR</label>
+        <select id="inp-car">
+          <option value="ferrari">Ferrari 458 Italia</option>
+          <option value="city">Honda City Sedan</option>
+          <option value="onix">Chevrolet Onix</option>
+          <option value="uno">Fiat Uno Classic</option>
+        </select>
+      </div>
+      <div class="field"><label>STARTING AREA</label>
+        <select id="inp-city">
+          <option value="metro">Metro Downtown</option>
+          <option value="suburb">Greenwood Suburbs (Houses & Parked Cars)</option>
+          <option value="harbor">Harbor Coast</option>
+          <option value="tech">Tech Park</option>
+        </select>
+      </div>
+      <div class="field"><label>CAR PAINT</label>
+        <div class="colors" id="color-picker">
+          <div class="swatch active" data-col="#dc2626" style="background:#dc2626;"></div>
+          <div class="swatch" data-col="#0284c7" style="background:#0284c7;"></div>
+          <div class="swatch" data-col="#eab308" style="background:#eab308;"></div>
+          <div class="swatch" data-col="#16a34a" style="background:#16a34a;"></div>
+          <div class="swatch" data-col="#f8fafc" style="background:#f8fafc;"></div>
+          <div class="swatch" data-col="#1e293b" style="background:#1e293b;"></div>
+        </div>
+      </div>
+      <button id="start-btn">START ENGINE & DRIVE</button>
+    </div>
+  </div>
+
+  <div id="hud">
+    <div class="panel">
+      <div><span class="speed-val" id="speed">0</span> <span style="font-size:12px;">KM/H</span> <span id="gear" style="color:#facc15;font-weight:800;margin-left:6px;">G1</span></div>
+      <div class="nitro-bar"><div id="rpm-fill" style="width:20%;height:100%;background:#38bdf8;"></div></div>
+      <div class="nitro-bar"><div id="nitro-fill"></div></div>
+      <div style="font-size:11px; margin-top:4px; color:#cbd5e1;" id="zone-name">📍 Metro</div>
+      <div style="font-size:11px; color:#4ade80; font-weight:700;">💰 $<span id="cash">0</span> | 👥 <span id="player-count">1</span> <span id="room-badge" style="color:#facc15;"></span></div>
+      <div id="mission-box" style="margin-top:4px; font-size:11px; color:#fde047; max-width:175px; line-height:1.25;">🎯 Mission</div>
+      <button class="small-btn" id="btn-invite" style="display:none; margin-top:4px; pointer-events:auto; background:#0284c7;">📋 Invite Friend</button>
+    </div>
+    <div style="text-align:right;">
+      <div class="panel" style="display:inline-block;">
+        <div style="font-size:12px; font-weight:700;" id="weather-label">☀️ Sunny Day</div>
+        <div class="hud-btns">
+          <button class="small-btn" id="btn-swap">🚗 Car</button>
+          <button class="small-btn" id="btn-cam">🎥 Chase</button>
+          <button class="small-btn" id="btn-sound">🔊</button>
+          <button class="small-btn" id="btn-weather">Weather</button>
+          <button class="small-btn" id="btn-fs">[ ]</button>
+        </div>
+      </div><br/>
+      <div id="minimap-wrap"><canvas id="minimap" width="110" height="110"></canvas></div>
+    </div>
+  </div>
+
+  <div id="mobile-controls">
+    <div class="ctrl-group" id="steer-pad" style="padding:8px; border-radius:40px; background:rgba(0,0,0,0.2);">
+      <div class="btn" id="btn-left" style="width:66px;height:66px;">◀</div>
+      <div class="btn" id="btn-right" style="width:66px;height:66px;">▶</div>
+    </div>
+    <div class="ctrl-group">
+      <div class="btn" id="btn-horn" style="width:50px;height:50px;border-color:#facc15;color:#facc15;">📢</div>
+      <div class="btn btn-nitro" id="btn-nitro">NOS</div>
+      <div class="btn" id="btn-brake">BRK</div>
+      <div class="btn btn-gas" id="btn-gas">GAS</div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+  </script>
+  <script type="module" src="/game.js"></script>
+</body>
+</html>
